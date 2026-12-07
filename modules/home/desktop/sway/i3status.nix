@@ -10,7 +10,7 @@ let
   cfg = config.i3status;
 in
 {
-  options.i3status = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+  options.i3status = {
     enable = (mkEnableOption "i3status bar") // { default = true; };
 
     system = {
@@ -100,7 +100,7 @@ in
     };
   };
 
-  config = mkIf cfg.enable {
+  config = mkIf (cfg.enable && pkgs.stdenv.hostPlatform.isLinux) {
     programs.i3status = {
       enable = true;
       enableDefault = false;
