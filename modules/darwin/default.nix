@@ -29,7 +29,7 @@
   fonts.packages = with pkgs; [
     berkeley-mono
     berkeley-mono-nerd
-    ubuntu_font_family
+    ubuntu-classic
     nerd-fonts.ubuntu-mono
     lmodern
   ];
