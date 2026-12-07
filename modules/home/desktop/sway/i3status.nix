@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   ...
 }:
 
@@ -9,7 +10,7 @@ let
   cfg = config.i3status;
 in
 {
-  options.i3status = {
+  options.i3status = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     enable = (mkEnableOption "i3status bar") // { default = true; };
 
     system = {
