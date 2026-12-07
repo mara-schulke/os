@@ -19,9 +19,6 @@
 
     lld
 
-    python312
-    python312Packages.huggingface-hub
-
     lsof
   ];
 }
