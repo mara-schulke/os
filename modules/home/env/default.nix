@@ -10,12 +10,7 @@
       cmake
       nodejs
     ]
-    ++ lib.optionals pkgs.stdenv.isDarwin [
-      darwin.apple_sdk.frameworks.SystemConfiguration
-      darwin.apple_sdk.frameworks.CoreFoundation
-      darwin.apple_sdk.frameworks.Foundation
-      darwin.apple_sdk.frameworks.Metal
-    ];
+    ++ lib.optionals pkgs.stdenv.isDarwin [ ];
 
   # c setup
   home.sessionVariables = {
